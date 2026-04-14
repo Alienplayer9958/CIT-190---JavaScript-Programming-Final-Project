@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Chase</title>
+    <link rel="stylesheet" href="css/game2.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>Fantasy Chase</h1>
+        <p>Catch the fairy before it escapes using your WASD buttons</p>
+        <p>and your space bar to grab!</p>
+
+    </header>
+    <p>Click the reset button to play again</p>
+    <div class="buttonRow">
+        <button id="resetButton" class="gameButton">Reset Game</button>
+        <a href="index.html" id="homeButton" class="gameButton">Back to Home</a>
+    </div>
+
+    <main class="grid">
+        <section style="grid-column: 1 / -1; text-align: center;">
+
+            <p id="status">Click Start to begin the chase!</p>
+
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+            <button class="gameStartEnd" onclick="startGame()">Start Chase</button>
+            <button id="forfeitButton" class="gameStartEnd">Forfeit</button>
+        </section>
+
+    </main>
+
+
+
+    <footer class="footer">
+        <a href="readme.txt">View Readme</a>
+        <p>© 2026 Fantasy Game Project</p>
+    </footer>
+
+    <script src="js/Game2.js"></script>
+
+</body>
+</html>
+<!--
+Fantasy Game Project - Gaming Interface
+
+Audience:
+This interface is designed for casual gamers and classmates who enjoy fantasy themed mini games.
+
+Design Layout:
+The site uses a responsive card-based layout with a central navigation hub on the main page. Each game is accessed through clickable game cards.
+
+Color Scheme:
+A fantasy-inspired palette is used, including dark backgrounds with glowing accent colors (green, blue, purple) to represent different game realms.
+
+Technology Used:
+- HTML5
+- CSS3
+- JavaScript
+
+Author: Alainna carmon
+Date: 4-13-2026
+-->

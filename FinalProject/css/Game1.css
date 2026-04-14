@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	margin: 0;
+	padding: 0;
+	background: url('../images/background.jpg') no-repeat center center fixed;
+	background-size: cover;
+	font-family: 'MedievalSharp', cursive;
+	color: #e0f2d6;
+	border: 5px double #88ff88;
+	border-radius: 10px;
+}
+
+h1 {
+	text-align: center;
+	color: #88ff88;
+	margin: 20px auto 10px auto;
+	font-size: 2.5em;
+	text-shadow: 2px 2px 4px #003300;
+	padding: 10px 20px;
+	background-color: rgba(0, 40, 0, 0.6);
+	border: 5px solid rgba(0, 40, 0, 0.6);
+	border-radius: 10px;
+	max-width: 600px;
+}
+h2, h3 {
+	position: center;
+	text-align: center;
+	color: #88ff88;
+	margin-bottom: 10px;
+	font-size: 2.5em;
+	text-shadow: 2px 2px 4px #003300;
+	padding: 10px 20px;
+	background-color: rgba(0, 40, 0, 0.6);
+	border: 2px solid #88ff88;
+	border-radius: 10px;
+	max-width: 600px;
+}
+
+#instructions, #description {
+	text-align: center;
+	color: #88ff88;
+	font-family: 'MedievalSharp', cursive;
+	font-size: 1.5em;
+	margin: 10px auto 20px auto;
+	padding: 5px 15px;
+	text-shadow: 3px 3px 6px #003300;
+	background-color: rgba(0, 40, 0, 0.6);
+	border: 5px solid rgba(0, 40, 0, 0.6);
+	border-radius: 10px;
+}
+
+#gameContainer {
+	position:relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	align-items: flex-start;
+	gap: 50px;
+	padding: 20px;
+	margin-top: 20px;
+	backdrop-filter: blur(5px);
+	border: 10px solid rgba(0, 40, 0, 0.6);
+	border-radius: 40px;
+}
+.column {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 20px;
+	margin-top: 20px;
+	border: 10px solid rgba(0, 40, 0, 0.6);
+	border-radius: 40px;
+}
+
+#draggables, #dropzones {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 15px;
+}
+
+.draggable {
+
+	position:relative;
+	z-index:10;
+	cursor: grab;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+	.draggable:active {
+		cursor: grabbing;
+		transform: scale(1.1);
+		box-shadow: 0 0 20px #00ff00;
+	}
+
+	.draggable:hover {
+		box-shadow: 0 0 15px #66ff66;
+	}
+
+	.draggable img {
+		max-width: 100px;
+		height: auto;
+		pointer-events: none;
+	}
+
+.dropzone {
+	border: 3px solid rgba(0,50,0,0.6);
+	border-radius: 15px;
+	padding: 25px;
+	min-width: 160px;
+	min-height: 160px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0,50,0,0.4);
+	box-shadow: 0 0 10px #003300 inset;
+	position: relative;
+}
+	.dropzone > img {
+		max-width: 200px; 
+		height: auto;
+		pointer-events: none;
+	}
+
+	.dropzone.correct {
+		border: 3px solid #00ff00;
+		box-shadow: 0 0 20px #00ff00 inset;
+	}
+
+	.dropzone.hovered {
+		border: 3px dashed #66ff66;
+		box-shadow: 0 0 15px #66ff66 inset;
+	}
+	.dropzone.incorrect {
+		border: 3px solid #ff4444;
+		box-shadow: 0 0 15px #ff4444 inset;
+	}
+.dropzoneContainer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px; 
+}
+
+.dropzoneLabel {
+	font-family: 'MedievalSharp', cursive;
+	color: #88ff88;
+	font-size: 1.1em;
+	text-shadow: 2px 2px 4px #003300;
+	text-align: center;
+	pointer-events: none;
+}
+#resetButton, #homeButton {
+	padding: 10px 20px;
+	font-family: 'MedievalSharp', cursive;
+	font-size: 1.2em;
+	background-color: rgba(0, 40, 0, 0.6);
+	border: 5px solid rgba(0, 40, 0, 0.6);
+	border-radius: 10px;
+	color: #e0f2d6;
+	cursor: pointer;
+	box-shadow: 0 0 10px #e0f2d6;
+	transition: all 0.2s ease;
+}
+
+	#resetButton:hover {
+		background-color: #33cc33;
+		box-shadow: 0 0 15px #00ff00;
+	}
+	#homeButton:hover {
+		background-color: #33cc33;
+		box-shadow: 0 0 15px #00ff00;
+	}
+.buttonRow {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	padding: 10px;
+	background: rgba(0, 40, 0, 0.6);
+	border: 10px solid rgba(0, 40, 0, 0.6);
+	border-radius: 12px;
+}
+.sparkle {
+	position: absolute;
+	width: 15px;
+	height: 15px;
+	background: radial-gradient(circle, #00ff00 0%, rgba(0,255,0,0) 90%);
+	border-radius: 50%;
+	opacity: 10;
+	animation: sparkleFly 5s linear forwards;
+}
+
+@keyframes sparkleFly {
+	0% {
+		transform: translate(0, 0) scale(0.5);
+		opacity: 1;
+	}
+
+	100% {
+		transform: translate(var(--dx), var(--dy)) scale(1.5);
+		opacity: 0;
+	}
+}
+
+#credits {
+	margin-top: auto;
+	text-align: center;
+	font-size: 0.9em;
+	color: #c3f0a6;
+	padding: 20px;
+	background-color: rgba(0, 50, 0, 0.4);
+	backdrop-filter: blur(5px);
+	border: 5px double #88ff88;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+	#credits ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+	}
+	#credits a {
+		color: #88ff88;
+		text-decoration: none;
+		transition: 0.2s ease;
+	}
+
+		#credits a:hover {
+			text-decoration: underline;
+			color: #ccffcc;
+		}
+.readme-item a {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: #aaffaa;
+	text-shadow: 2px 2px 4px #003300;
+}
+
+footer {
+	text-align: center;
+	color: #88ff88;
+	margin: 20px auto 10px auto;
+	font-size: 2.5em;
+	text-shadow: 2px 2px 4px #003300;
+	padding: 10px 20px;
+	background-color: rgba(0, 40, 0, 0.6);
+	border: 2px solid #00ff00;
+	border-radius: 10px;
+	max-width: 600px;
+}
+.modal {
+	position: fixed;
+	z-index: 10000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	display: none;
+	justify-content: center;
+	align-items: center;
+}
+
+.modal-content {
+	background: rgba(0, 40, 0, 0.6);
+	padding: 30px;
+	border: 2px solid #00ff00;
+	border-radius: 10px;
+	text-align: center;
+	min-width: 300px;
+	box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-buttons {
+	margin-top: 20px;
+	display: flex;
+	justify-content: space-around;
+	padding: 30px;
+	border: 2px solid #aaffaa;
+	border-radius: 10px;
+	text-align: center;
+	gap: 10px;
+}
+
+	.modal-buttons button:hover {
+		background-color: #228822;
+		box-shadow: 0 0 15px #00ff00;
+	}
+	.modal-buttons button {
+		background-color: rgba(0, 40, 0, 0.4);
+		color: #e0f2d6;
+		font-family: 'MedievalSharp', cursive;
+		font-size: 1.1em;
+		border: 2px solid #00ff00;
+		border-radius: 10px;
+		padding: 10px 20px;
+		cursor: pointer;
+		box-shadow: 0 0 10px #00ff00 inset;
+		transition: all 0.2s ease;
+	}
+#sparkleLayer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 10000;
+}
+#modalBackdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 40, 0, 0.4);
+	backdrop-filter: blur(5px);
+	z-index: 9000;
+	display: none;
+}

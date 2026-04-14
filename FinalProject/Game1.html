@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Drag and Drop</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="css/Game1.css">
+</head>
+
+<body>
+    <h1>Fantasy Drag and Drop</h1>
+    <p id="description">
+        Match each fantasy item to the correct character by dragging and dropping.<br />
+        Be careful—one item does not belong to any character!
+    </p>
+    <p id="instructions">Click the reset button to play again!</p>
+    <div class="buttonRow">
+        <button id="resetButton">Reset Game</button>
+        <a href="index.html" id="homeButton">Back to Home</a>
+    </div>
+
+    <div id="gameContainer">
+        <div class="column">
+            <div id="draggables">
+                <h2>Items</h2>
+                <div id="itemSword" class="draggable">
+                    <img src="images/sword.png" alt="Sword" />
+                </div>
+
+                <div id="itemPotion" class="draggable">
+                    <img src="images/potion.png" alt="Potion" />
+                </div>
+
+                <div id="itemBag" class="draggable">
+                    <img src="images/bag.png" alt="Bag of Seeds" />
+                </div>
+
+                <div id="itemShield" class="draggable">
+                    <img src="images/shield.png" alt="Shield" />
+                </div>
+
+                <div id="itemStaff" class="draggable">
+                    <img src="images/staff.png" alt="Staff" />
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div id="dropzones">
+                <h2>Characters</h2>
+
+                <div id="targetZombie" class="dropzone">
+                    <img src="images/zombie.png" alt="Zombie" />
+                    <div class="dropzoneLabel">Zombie</div>
+                </div>
+
+                <div id="targetWizard" class="dropzone">
+                    <img src="images/wizard.png" alt="Wizard" />
+                    <div class="dropzoneLabel">Wizard</div>
+                </div>
+
+                <div id="targetMerchant" class="dropzone">
+                    <img src="images/merchant.png" alt="Merchant" />
+                    <div class="dropzoneLabel">Merchant</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/Game1.js"></script>
+    <section id="credits">
+        <h3>Image Credits</h3>
+        <ul>
+            <li class="readme-item"><a href="readme.txt" target="_blank">Read Me</a></li>
+            <li>Draggables images: <a href="https://opengameart.org/content/item-collection-fantasy-themed" target="_blank">Draggables Source</a></li>
+            <li>Zombie image: <a href="https://opengameart.org/content/lpc-zombie" target="_blank">Zombie Source</a></li>
+            <li>Wizard image: <a href="https://opengameart.org/content/wizard-2" target="_blank">Wizard Source</a></li>
+            <li>Merchant image: <a href="https://opengameart.org/content/two-tun-tony-tardigrade" target="_blank">Merchant Source</a></li>
+            <li>Background Image: <a href="https://pixabay.com/illustrations/elf-dragon-fantasy-futuristic-7598037/" target="_blank">Background Source</a></li>
+        </ul>
+    </section>
+    <div id="sparkleLayer"></div>
+    <div id="modalBackdrop"></div>
+    <div id="winModal" class="modal">
+        <div class="modal-content">
+            <h2>You matched all the correct items!</h2>
+            <div class="modal-buttons">
+                <button id="playAgainBtn">Play Again</button>
+                <button id="goHomeBtn">Go Home</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<!--
+Fantasy Game Project - Gaming Interface
+
+Audience:
+This interface is designed for casual gamers and classmates who enjoy fantasy themed mini games.
+
+Design Layout:
+The site uses a responsive card-based layout with a central navigation hub on the main page. Each game is accessed through clickable game cards.
+
+Color Scheme:
+A fantasy-inspired palette is used, including dark backgrounds with glowing accent colors (green, blue, purple) to represent different game realms.
+
+Technology Used:
+- HTML5
+- CSS3
+- JavaScript
+
+Author: Alainna carmon
+Date: 4-13-2026
+-->

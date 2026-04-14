@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Shape Memory</title>
+    <link rel="stylesheet" href="css/Game3.css">
+</head>
+
+<body>
+    <div class="background-layer"></div>
+
+    <header class="top-bar">
+        <h1>Fantasy Shape Memory</h1>
+    </header>
+
+    <div class="buttonRow">
+        <button id="resetButton" class="gameButton">Reset Game</button>
+        <a href="index.html" id="homeButton" class="gameButton">Back to Home</a>
+    </div>
+
+    <section class="info-panel">
+        <h2>How to Play</h2>
+        <p>Watch the sequence of glowing shapes. After they disappear, repeat the sequence in the correct order by clicking the corresponding shapes.</p>
+
+        <div class="hud">
+            <div>Round: <span id="round">1</span></div>
+            <div>Mistakes: <span id="mistakes">0</span></div>
+        </div>
+    </section>
+
+    <main class="game-container">
+
+        <div class="sequence-box">
+            <p>Watch the sequence...</p>
+            <div class="sequence-display" id="sequenceDisplay">
+            </div>
+        </div>
+
+        <div class="shape-grid">
+            <button class="shape circle"></button>
+            <button class="shape triangle"></button>
+            <button class="shape square"></button>
+            <button class="shape star"></button>
+            <button class="shape hex"></button>
+            <button class="shape diamond"></button>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="gameButton">Start Game</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+    </main>
+    <footer class="footer">
+        <a href="readme.txt">View Readme</a>
+        <p>© 2026 Fantasy Game Project</p>
+    </footer>
+    <script src="js/game3.js" defer></script>
+</body>
+</html>
+<!--
+Fantasy Game Project - Gaming Interface
+
+Audience:
+This interface is designed for casual gamers and classmates who enjoy fantasy themed mini games.
+
+Design Layout:
+The site uses a responsive card-based layout with a central navigation hub on the main page. Each game is accessed through clickable game cards.
+
+Color Scheme:
+A fantasy-inspired palette is used, including dark backgrounds with glowing accent colors (green, blue, purple) to represent different game realms.
+
+Technology Used:
+- HTML5
+- CSS3
+- JavaScript
+
+Author: Alainna carmon
+Date: 4-13-2026
+-->
